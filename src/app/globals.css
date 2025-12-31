@@ -41,10 +41,12 @@
 }
 
 /* Global Styles */
-html, body {
+html,
+body {
   margin: 0;
   padding: 0;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
   background: var(--bg-deep);
   color: var(--text-primary);
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -139,38 +141,44 @@ body {
 /* Glow Effects */
 .glow-pink {
   box-shadow: 0 0 20px rgba(236, 72, 153, 0.4),
-              0 0 40px rgba(236, 72, 153, 0.2),
-              0 0 60px rgba(236, 72, 153, 0.1);
+    0 0 40px rgba(236, 72, 153, 0.2),
+    0 0 60px rgba(236, 72, 153, 0.1);
 }
 
 .glow-gold {
   box-shadow: 0 0 20px rgba(212, 165, 116, 0.4),
-              0 0 40px rgba(212, 165, 116, 0.2);
+    0 0 40px rgba(212, 165, 116, 0.2);
 }
 
 .text-glow {
   text-shadow: 0 0 10px rgba(236, 72, 153, 0.5),
-               0 0 20px rgba(236, 72, 153, 0.3),
-               0 0 30px rgba(236, 72, 153, 0.2);
+    0 0 20px rgba(236, 72, 153, 0.3),
+    0 0 30px rgba(236, 72, 153, 0.2);
 }
 
 /* Animated Background */
 .animated-bg {
-  background: linear-gradient(
-    -45deg,
-    var(--bg-deep),
-    #1a0a2a,
-    #0a1a1a,
-    var(--bg-deep)
-  );
+  background: linear-gradient(-45deg,
+      var(--bg-deep),
+      #1a0a2a,
+      #0a1a1a,
+      var(--bg-deep));
   background-size: 400% 400%;
   animation: gradientShift 15s ease infinite;
 }
 
 @keyframes gradientShift {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
 }
 
 /* Pulse Animation */
@@ -179,8 +187,15 @@ body {
 }
 
 @keyframes pulseGlow {
-  0%, 100% { box-shadow: 0 0 20px rgba(236, 72, 153, 0.4); }
-  50% { box-shadow: 0 0 40px rgba(236, 72, 153, 0.6); }
+
+  0%,
+  100% {
+    box-shadow: 0 0 20px rgba(236, 72, 153, 0.4);
+  }
+
+  50% {
+    box-shadow: 0 0 40px rgba(236, 72, 153, 0.6);
+  }
 }
 
 /* Float Animation */
@@ -189,8 +204,15 @@ body {
 }
 
 @keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
 }
 
 /* Shimmer Effect */
@@ -206,17 +228,17 @@ body {
   left: -100%;
   width: 100%;
   height: 100%;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.1),
-    transparent
-  );
+  background: linear-gradient(90deg,
+      transparent,
+      rgba(255, 255, 255, 0.1),
+      transparent);
   animation: shimmer 2s infinite;
 }
 
 @keyframes shimmer {
-  100% { left: 100%; }
+  100% {
+    left: 100%;
+  }
 }
 
 /* Envelope Styles */
@@ -267,8 +289,17 @@ body {
 }
 
 @keyframes tunnelPulse {
-  0%, 100% { transform: translate(-50%, -50%) scale(0.8); opacity: 0.3; }
-  50% { transform: translate(-50%, -50%) scale(1); opacity: 0.6; }
+
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(0.8);
+    opacity: 0.3;
+  }
+
+  50% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.6;
+  }
 }
 
 /* Scene Styles */
@@ -291,13 +322,11 @@ body {
 .scene-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    to bottom,
-    rgba(0, 0, 0, 0.2) 0%,
-    transparent 30%,
-    transparent 70%,
-    rgba(0, 0, 0, 0.6) 100%
-  );
+  background: linear-gradient(to bottom,
+      rgba(0, 0, 0, 0.2) 0%,
+      transparent 30%,
+      transparent 70%,
+      rgba(0, 0, 0, 0.6) 100%);
 }
 
 .scene-caption {
@@ -353,9 +382,19 @@ body {
 }
 
 @keyframes rotateHint {
-  0%, 100% { transform: rotate(0deg); }
-  25% { transform: rotate(15deg); }
-  75% { transform: rotate(-15deg); }
+
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+
+  25% {
+    transform: rotate(15deg);
+  }
+
+  75% {
+    transform: rotate(-15deg);
+  }
 }
 
 /* Admin Panel Styles */
@@ -504,7 +543,7 @@ body {
   .scene-caption {
     font-size: 1.5rem;
   }
-  
+
   .stat-value {
     font-size: 4rem;
   }
@@ -512,6 +551,7 @@ body {
 
 /* Ensure touch-friendly targets */
 @media (pointer: coarse) {
+
   .glass-button,
   .btn-primary,
   .btn-secondary {
