@@ -24,7 +24,7 @@ export default function TimeMachine({
   targetYear = 2025,
   targetMonth = 'Ocak'
 }: TimeMachineProps) {
-  const containerRef = useRef<HTMLDivElement>(null);
+
   const [phase, setPhase] = useState<'intro' | 'warp' | 'arrival'>('intro');
   const [displayYear, setDisplayYear] = useState(2025);
   const [displayMonth, setDisplayMonth] = useState(12); // December
@@ -148,7 +148,7 @@ export default function TimeMachine({
   ];
 
   return (
-    <div ref={containerRef} className="fixed inset-0 overflow-hidden bg-black">
+    <div className="fixed inset-0 overflow-hidden bg-black">
       {/* Deep space gradient background */}
       <div 
         className="absolute inset-0"

@@ -21,9 +21,16 @@ export default function Scene({ scene, isActive, direction }: SceneProps) {
   const [videoPlaying, setVideoPlaying] = useState(false);
 
   // Parse statistics if available
-  const statistics: SceneStatistic[] = scene.statistics 
-    ? JSON.parse(scene.statistics) 
-    : [];
+  const statistics: SceneStatistic[] = (() => {
+    try {
+      if (!scene.statistics) return [];
+      const stats = JSON.parse(scene.statistics);
+      return Array.isArray(stats) ? stats : [];
+    } catch (e) {
+      console.warn('Failed to parse scene statistics:', e);
+      return [];
+    }
+  })();
 
   // Date formatting
   const formattedDate = new Date(scene.date).toLocaleDateString('tr-TR', {
@@ -40,7 +47,7 @@ export default function Scene({ scene, isActive, direction }: SceneProps) {
 
     // Animate caption characters
     const chars = captionRef.current.querySelectorAll('.caption-char');
-    if (chars.length > 0) {
+    if (chars && chars.length > 0) {
       tl.fromTo(
         chars,
         { opacity: 0, y: 20 },

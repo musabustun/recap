@@ -40,20 +40,22 @@ export default function Envelope({ onComplete, senderName = 'Musab' }: EnvelopeP
 
     const tl = gsap.timeline();
 
-    // Seal glow and break
-    tl.to(sealRef.current, {
-      scale: 1.2,
-      boxShadow: '0 0 40px rgba(236, 72, 153, 0.8)',
-      duration: 0.3,
-      ease: 'power2.out',
-    });
+    if (sealRef.current) {
+        // Seal glow and break
+        tl.to(sealRef.current, {
+        scale: 1.2,
+        boxShadow: '0 0 40px rgba(236, 72, 153, 0.8)',
+        duration: 0.3,
+        ease: 'power2.out',
+        });
 
-    tl.to(sealRef.current, {
-      scale: 0,
-      opacity: 0,
-      duration: 0.3,
-      ease: 'power2.in',
-    });
+        tl.to(sealRef.current, {
+        scale: 0,
+        opacity: 0,
+        duration: 0.3,
+        ease: 'power2.in',
+        });
+    }
 
     // Open flap
     tl.to('.envelope-flap', {
@@ -65,23 +67,34 @@ export default function Envelope({ onComplete, senderName = 'Musab' }: EnvelopeP
     // Show and rise letter
     tl.add(() => setShowLetter(true));
 
-    tl.to(letterRef.current, {
-      y: -120,
-      duration: 0.8,
-      ease: 'power3.out',
-    });
+    // Wait for render cycle to ensure letterRef is populated
+    tl.add(() => {}, "+=0.1");
 
+    tl.add(() => {
+        if (letterRef.current) {
+            gsap.to(letterRef.current, {
+                y: -120,
+                duration: 0.8,
+                ease: 'power3.out',
+            });
+        }
+    });
+    
     // Wait a moment, then transition
     tl.to({}, {
       duration: 1.5,
       onComplete: () => {
         // Fade out everything
-        gsap.to(envelopeRef.current, {
-          opacity: 0,
-          scale: 0.9,
-          duration: 0.5,
-          onComplete: onComplete,
-        });
+        if (envelopeRef.current) {
+            gsap.to(envelopeRef.current, {
+            opacity: 0,
+            scale: 0.9,
+            duration: 0.5,
+            onComplete: onComplete,
+            });
+        } else {
+            onComplete();
+        }
       },
     });
   };

@@ -34,7 +34,7 @@ export default function Home() {
           <TimeMachine 
             onComplete={handleTimeMachineComplete}
             targetYear={2025}
-            targetMonth="January"
+            targetMonth="Ocak"
           />
         )}
       </main>
