@@ -22,7 +22,7 @@ interface Star {
 export default function TimeMachine({ 
   onComplete, 
   targetYear = 2025,
-  targetMonth = 'January'
+  targetMonth = 'Ocak'
 }: TimeMachineProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [phase, setPhase] = useState<'intro' | 'warp' | 'arrival'>('intro');
@@ -143,8 +143,8 @@ export default function TimeMachine({
   }, [phase]);
 
   const months = [
-    'January', 'February', 'March', 'April', 'May', 'June',
-    'July', 'August', 'September', 'October', 'November', 'December'
+    'Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran',
+    'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'
   ];
 
   return (
@@ -270,7 +270,7 @@ export default function TimeMachine({
               transition={{ delay: 0.3, duration: 0.8 }}
             >
               <span className="block text-text-secondary text-2xl md:text-3xl mb-4">
-                Let&apos;s travel back to
+                Geçmişe yolculuk yapalım:
               </span>
               <span className="gradient-text font-semibold">
                 {targetMonth} {targetYear}
@@ -339,7 +339,7 @@ export default function TimeMachine({
                 animate={{ y: 0, opacity: 1 }}
                 transition={{ delay: 0.7, duration: 0.5 }}
               >
-                Where our story begins...
+                Hikayemizin başladığı yer...
               </motion.p>
             </div>
           </motion.div>

@@ -59,7 +59,7 @@ export default function ExperiencePage() {
           >
             💝
           </motion.div>
-          <p className="text-text-secondary">Loading memories...</p>
+          <p className="text-text-secondary">Anılar yükleniyor...</p>
         </motion.div>
       </div>
     );
@@ -70,13 +70,13 @@ export default function ExperiencePage() {
       <div className="fixed inset-0 flex items-center justify-center bg-bg-deep">
         <div className="text-center glass-card p-8">
           <span className="text-4xl mb-4 block">😢</span>
-          <h2 className="text-xl text-text-primary mb-2">Something went wrong</h2>
+          <h2 className="text-xl text-text-primary mb-2">Bir hata oluştu</h2>
           <p className="text-text-secondary mb-4">{error}</p>
           <button 
             onClick={() => window.location.reload()}
             className="btn-primary"
           >
-            Try Again
+            Tekrar Dene
           </button>
         </div>
       </div>
@@ -112,7 +112,7 @@ export default function ExperiencePage() {
               transition={{ delay: 0.6, duration: 0.8 }}
               className="text-4xl md:text-6xl font-bold gradient-text mb-6"
             >
-              Here&apos;s to Many More Memories
+              Daha Nice Anılarımıza
             </motion.h1>
             
             <motion.p
@@ -121,7 +121,7 @@ export default function ExperiencePage() {
               transition={{ delay: 0.9, duration: 0.6 }}
               className="text-xl text-text-secondary max-w-lg mx-auto mb-8"
             >
-              Thank you for being part of my 2025. Every moment with you is a treasure.
+              2025 yılımı güzelleştirdiğin için teşekkürler. Seninle geçen her an bir hazine.
             </motion.p>
 
             <motion.p
@@ -130,7 +130,7 @@ export default function ExperiencePage() {
               transition={{ delay: 1.2, duration: 0.6 }}
               className="text-2xl text-primary-400 font-medium mb-8"
             >
-              I love you ❤️
+              Seni seviyorum ❤️
             </motion.p>
             
             <motion.div
@@ -142,7 +142,7 @@ export default function ExperiencePage() {
                 onClick={handleRestart}
                 className="glass-button text-lg"
               >
-                ↻ Watch Again
+                ↻ Tekrar İzle
               </button>
             </motion.div>
           </motion.div>

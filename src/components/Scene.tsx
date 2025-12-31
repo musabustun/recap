@@ -26,7 +26,7 @@ export default function Scene({ scene, isActive, direction }: SceneProps) {
     : [];
 
   // Date formatting
-  const formattedDate = new Date(scene.date).toLocaleDateString('en-US', {
+  const formattedDate = new Date(scene.date).toLocaleDateString('tr-TR', {
     month: 'long',
     day: 'numeric',
     year: 'numeric',
@@ -167,7 +167,7 @@ export default function Scene({ scene, isActive, direction }: SceneProps) {
               transition={{ delay: 1 }}
             >
               <span className="w-2 h-2 rounded-full bg-primary-400 animate-pulse" />
-              <span className="text-xs text-text-secondary uppercase tracking-wide">Live</span>
+              <span className="text-xs text-text-secondary uppercase tracking-wide">Canlı</span>
             </motion.div>
           </>
         )}
@@ -248,7 +248,7 @@ export default function Scene({ scene, isActive, direction }: SceneProps) {
         animate={{ opacity: 0.6 }}
         transition={{ delay: 2, duration: 0.5 }}
       >
-        <span>Swipe to continue</span>
+        <span>Devam etmek için kaydır</span>
         <motion.span
           animate={{ x: [0, 5, 0] }}
           transition={{ duration: 1.5, repeat: Infinity }}

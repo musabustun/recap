@@ -124,10 +124,10 @@ export default function OrientationLock({ children }: { children: React.ReactNod
               className="space-y-4"
             >
               <h2 className="text-2xl font-semibold gradient-text">
-                Rotate Your Device
+                Cihazını Döndür
               </h2>
               <p className="text-text-secondary max-w-xs mx-auto">
-                For the best experience, please rotate your device to landscape mode
+                En iyi deneyim için lütfen cihazını yatay konuma getir
               </p>
             </motion.div>
 

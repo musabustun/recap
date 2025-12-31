@@ -208,8 +208,8 @@ export default function AdminDashboard() {
       {/* Header */}
       <header className="admin-header">
         <div>
-          <h1 className="text-2xl font-bold gradient-text">Memory Dashboard</h1>
-          <p className="text-text-muted text-sm mt-1">Manage your 2025 memories</p>
+          <h1 className="text-2xl font-bold gradient-text">Anı Paneli</h1>
+          <p className="text-text-muted text-sm mt-1">2025 anılarını yönet</p>
         </div>
         <div className="flex gap-3">
           <a
@@ -217,10 +217,10 @@ export default function AdminDashboard() {
             target="_blank"
             className="btn-secondary text-sm"
           >
-            👁️ Preview
+            👁️ Önizle
           </a>
           <button onClick={handleLogout} className="btn-secondary text-sm">
-            🚪 Logout
+            🚪 Çıkış
           </button>
         </div>
       </header>
@@ -247,19 +247,19 @@ export default function AdminDashboard() {
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
         <div className="glass-subtle p-4 text-center">
           <div className="text-3xl font-bold text-primary-400">{scenes.length}</div>
-          <div className="text-text-muted text-sm">Total Scenes</div>
+          <div className="text-text-muted text-sm">Toplam Sahne</div>
         </div>
         <div className="glass-subtle p-4 text-center">
           <div className="text-3xl font-bold text-accent-gold">
             {scenes.filter(s => s.media_type === 'photo').length}
           </div>
-          <div className="text-text-muted text-sm">Photos</div>
+          <div className="text-text-muted text-sm">Fotoğraf</div>
         </div>
         <div className="glass-subtle p-4 text-center">
           <div className="text-3xl font-bold text-accent-rose">
             {scenes.filter(s => s.media_type === 'video').length}
           </div>
-          <div className="text-text-muted text-sm">Videos</div>
+          <div className="text-text-muted text-sm">Video</div>
         </div>
         <div className="glass-subtle p-4 text-center">
           <button
@@ -268,24 +268,24 @@ export default function AdminDashboard() {
           >
             ➕
           </button>
-          <div className="text-text-muted text-sm">Add Scene</div>
+          <div className="text-text-muted text-sm">Sahne Ekle</div>
         </div>
       </div>
 
       {/* Scenes list */}
       <div className="mb-8">
         <div className="flex items-center justify-between mb-4">
-          <h2 className="text-lg font-medium text-text-primary">Scenes</h2>
-          <span className="text-text-muted text-sm">Drag to reorder</span>
+          <h2 className="text-lg font-medium text-text-primary">Sahneler</h2>
+          <span className="text-text-muted text-sm">Sıralamak için sürükle</span>
         </div>
 
         {scenes.length === 0 ? (
           <div className="glass-card p-12 text-center">
             <span className="text-5xl mb-4 block">📷</span>
-            <h3 className="text-xl text-text-primary mb-2">No scenes yet</h3>
-            <p className="text-text-secondary mb-4">Add your first memory to get started</p>
+            <h3 className="text-xl text-text-primary mb-2">Henüz sahne yok</h3>
+            <p className="text-text-secondary mb-4">Başlamak için ilk anını ekle</p>
             <button onClick={openNewScene} className="btn-primary">
-              Add First Scene
+              İlk Sahneyi Ekle
             </button>
           </div>
         ) : (
@@ -327,7 +327,7 @@ export default function AdminDashboard() {
                   <div className="flex-1 min-w-0">
                     <h3 className="font-medium text-text-primary truncate">{scene.title}</h3>
                     <p className="text-text-muted text-sm">
-                      {new Date(scene.date).toLocaleDateString('en-US', {
+                      {new Date(scene.date).toLocaleDateString('tr-TR', {
                         month: 'short',
                         day: 'numeric',
                         year: 'numeric',
@@ -382,7 +382,7 @@ export default function AdminDashboard() {
             >
               <div className="flex items-center justify-between mb-6">
                 <h2 className="text-xl font-semibold gradient-text">
-                  {editingScene ? 'Edit Scene' : 'New Scene'}
+                  {editingScene ? 'Sahneyi Düzenle' : 'Yeni Sahne'}
                 </h2>
                 <button
                   onClick={() => setShowEditor(false)}
@@ -395,7 +395,7 @@ export default function AdminDashboard() {
               <form onSubmit={handleSubmit} className="space-y-4">
                 {/* Media upload */}
                 <div>
-                  <label className="form-label">Media</label>
+                  <label className="form-label">Medya</label>
                   <div className="drop-zone relative">
                     <input
                       type="file"
@@ -413,7 +413,7 @@ export default function AdminDashboard() {
                         >
                           ⏳
                         </motion.span>
-                        <p className="text-text-secondary mt-2">Uploading...</p>
+                        <p className="text-text-secondary mt-2">Yükleniyor...</p>
                       </div>
                     ) : formData.media_url ? (
                       <div className="text-center py-4">
@@ -423,13 +423,13 @@ export default function AdminDashboard() {
                         <p className="text-text-secondary mt-2 truncate max-w-xs mx-auto">
                           {formData.media_url}
                         </p>
-                        <p className="text-text-muted text-sm mt-1">Click to replace</p>
+                        <p className="text-text-muted text-sm mt-1">Değiştirmek için tıkla</p>
                       </div>
                     ) : (
                       <div className="text-center py-4">
                         <span className="text-4xl">📁</span>
-                        <p className="text-text-secondary mt-2">Drop file here or click to upload</p>
-                        <p className="text-text-muted text-sm">Images or videos up to 100MB</p>
+                        <p className="text-text-secondary mt-2">Dosyayı buraya bırak veya tıkla</p>
+                        <p className="text-text-muted text-sm">100MB'a kadar Resim veya Video</p>
                       </div>
                     )}
                   </div>
@@ -437,21 +437,21 @@ export default function AdminDashboard() {
 
                 {/* Title */}
                 <div>
-                  <label htmlFor="title" className="form-label">Title *</label>
+                  <label htmlFor="title" className="form-label">Başlık *</label>
                   <input
                     type="text"
                     id="title"
                     value={formData.title}
                     onChange={(e) => setFormData(prev => ({ ...prev, title: e.target.value }))}
                     className="form-input"
-                    placeholder="Our first date..."
+                    placeholder="İlk randevumuz..."
                     required
                   />
                 </div>
 
                 {/* Date */}
                 <div>
-                  <label htmlFor="date" className="form-label">Date *</label>
+                  <label htmlFor="date" className="form-label">Tarih *</label>
                   <input
                     type="date"
                     id="date"
@@ -464,19 +464,19 @@ export default function AdminDashboard() {
 
                 {/* Caption */}
                 <div>
-                  <label htmlFor="caption" className="form-label">Caption</label>
+                  <label htmlFor="caption" className="form-label">Açıklama</label>
                   <textarea
                     id="caption"
                     value={formData.caption}
                     onChange={(e) => setFormData(prev => ({ ...prev, caption: e.target.value }))}
                     className="form-input min-h-[100px] resize-y"
-                    placeholder="The moment we knew..."
+                    placeholder="O an ne hissetmiştin..."
                   />
                 </div>
 
                 {/* Animation style */}
                 <div>
-                  <label htmlFor="animation" className="form-label">Animation Style</label>
+                  <label htmlFor="animation" className="form-label">Animasyon Stili</label>
                   <select
                     id="animation"
                     value={formData.animation_style}
@@ -486,28 +486,28 @@ export default function AdminDashboard() {
                     }))}
                     className="form-input form-select"
                   >
-                    <option value="fade">Fade - Soft crossfade</option>
-                    <option value="slide">Slide - Slide from right</option>
-                    <option value="zoom">Zoom - Zoom in from center</option>
-                    <option value="reveal">Reveal - Curtain reveal</option>
+                    <option value="fade">Fade - Yumuşak geçiş</option>
+                    <option value="slide">Slide - Sağdan kaydırma</option>
+                    <option value="zoom">Zoom - Ortadan büyütme</option>
+                    <option value="reveal">Reveal - Perde açılma</option>
                   </select>
                 </div>
 
                 {/* Statistics (JSON) */}
                 <div>
                   <label htmlFor="statistics" className="form-label">
-                    Statistics (JSON)
-                    <span className="text-text-muted font-normal ml-2">Optional</span>
+                    İstatistikler (JSON)
+                    <span className="text-text-muted font-normal ml-2">İsteğe bağlı</span>
                   </label>
                   <textarea
                     id="statistics"
                     value={formData.statistics}
                     onChange={(e) => setFormData(prev => ({ ...prev, statistics: e.target.value }))}
                     className="form-input min-h-[80px] resize-y font-mono text-sm"
-                    placeholder='[{"icon": "📞", "value": 400, "label": "Hours on FaceTime", "suffix": "hrs"}]'
+                    placeholder='[{"icon": "📞", "value": 400, "label": "FaceTime Saati", "suffix": "saat"}]'
                   />
                   <p className="text-text-muted text-xs mt-1">
-                    Array of statistics cards with icon, value, label, and optional suffix
+                    ikon, değer, etiket içeren istatistik kartları dizisi
                   </p>
                 </div>
 
@@ -518,14 +518,14 @@ export default function AdminDashboard() {
                     onClick={() => setShowEditor(false)}
                     className="btn-secondary flex-1"
                   >
-                    Cancel
+                    İptal
                   </button>
                   <button
                     type="submit"
                     disabled={saving || !formData.media_url || !formData.title || !formData.date}
                     className="btn-primary flex-1"
                   >
-                    {saving ? 'Saving...' : editingScene ? 'Update Scene' : 'Create Scene'}
+                    {saving ? 'Kaydediliyor...' : editingScene ? 'Güncelle' : 'Oluştur'}
                   </button>
                 </div>
               </form>

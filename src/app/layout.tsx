@@ -9,8 +9,8 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "2025 Year in Review 💕",
-  description: "A journey through our year together",
+  title: "2025 Anı Özeti 💕",
+  description: "Seninle geçen yılımızın hikayesi",
   icons: {
     icon: [
       {
@@ -20,8 +20,8 @@ export const metadata: Metadata = {
     ],
   },
   openGraph: {
-    title: "2025 Year in Review 💕",
-    description: "A journey through our year together",
+    title: "2025 Anı Özeti 💕",
+    description: "Seninle geçen yılımızın hikayesi",
     type: "website",
   },
 };

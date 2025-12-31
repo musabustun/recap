@@ -60,15 +60,15 @@ export default function AdminLoginPage() {
           >
             🔐
           </motion.span>
-          <h1 className="text-2xl font-semibold text-text-primary">Admin Access</h1>
-          <p className="text-text-secondary mt-2">Enter password to manage memories</p>
+          <h1 className="text-2xl font-semibold text-text-primary">Admin Girişi</h1>
+          <p className="text-text-secondary mt-2">Anıları düzenlemek için şifreyi girin</p>
         </div>
 
         {/* Form */}
         <form onSubmit={handleSubmit} className="space-y-6">
           <div>
             <label htmlFor="password" className="form-label">
-              Password
+              Şifre
             </label>
             <input
               type="password"
@@ -76,7 +76,7 @@ export default function AdminLoginPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               className="form-input"
-              placeholder="Enter admin password"
+              placeholder="Admin şifresini girin"
               autoFocus
               required
             />
@@ -105,10 +105,10 @@ export default function AdminLoginPage() {
                 >
                   ⏳
                 </motion.span>
-                Verifying...
+                Doğrulanıyor...
               </span>
             ) : (
-              'Enter Dashboard'
+              'Panele Giriş'
             )}
           </button>
         </form>
@@ -119,7 +119,7 @@ export default function AdminLoginPage() {
             href="/"
             className="text-text-muted hover:text-text-secondary transition-colors text-sm"
           >
-            ← Back to experience
+            ← Ana Sayfaya Dön
           </a>
         </div>
       </motion.div>

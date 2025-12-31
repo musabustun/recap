@@ -148,7 +148,7 @@ export default function Envelope({ onComplete, senderName = 'Musab' }: EnvelopeP
                       animate={{ opacity: 1 }}
                       transition={{ delay: 0.3 }}
                     >
-                      A journey through our year...
+                      Seninle geçen yılımız...
                     </motion.p>
                     <motion.p
                       className="text-gray-500 text-center text-sm mt-4"
@@ -227,7 +227,7 @@ export default function Envelope({ onComplete, senderName = 'Musab' }: EnvelopeP
         >
           <p className="text-xl md:text-2xl text-text-primary font-light">
             <span className="gradient-text font-medium">{senderName}</span>
-            <span className="text-text-secondary"> has a message for you.</span>
+            <span className="text-text-secondary"> sana bir mesaj gönderdi.</span>
           </p>
 
           {/* Click hint */}
@@ -236,7 +236,7 @@ export default function Envelope({ onComplete, senderName = 'Musab' }: EnvelopeP
             animate={{ opacity: [0.5, 1, 0.5] }}
             transition={{ duration: 2, repeat: Infinity }}
           >
-            Tap to open
+            Açmak için dokun
           </motion.p>
         </motion.div>
       </div>
