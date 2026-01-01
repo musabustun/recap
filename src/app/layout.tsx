@@ -23,6 +23,20 @@ export const metadata: Metadata = {
     title: "2025 Anı Özeti 💕",
     description: "Seninle geçen yılımızın hikayesi",
     type: "website",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 1200,
+        alt: "2025 Anı Özeti",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "2025 Anı Özeti 💕",
+    description: "Seninle geçen yılımızın hikayesi",
+    images: ["/og-image.png"],
   },
 };
 
