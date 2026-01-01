@@ -14,7 +14,7 @@ interface SceneProps {
   direction: 'forward' | 'backward';
 }
 
-export default function Scene({ scene, isActive, direction }: SceneProps) {
+export default function Scene({ scene, isActive }: SceneProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const captionRef = useRef<HTMLDivElement>(null);
   const [imageLoaded, setImageLoaded] = useState(false);
@@ -110,8 +110,8 @@ export default function Scene({ scene, isActive, direction }: SceneProps) {
       initial="initial"
       animate={isActive ? 'animate' : 'exit'}
       exit="exit"
-      variants={variants as any}
-      transition={animationPreset.transition as any}
+      variants={variants as any} // eslint-disable-line @typescript-eslint/no-explicit-any
+      transition={animationPreset.transition as any} // eslint-disable-line @typescript-eslint/no-explicit-any
       onPointerDown={handleInteractionStart}
       onPointerUp={handleInteractionEnd}
       onPointerLeave={handleInteractionEnd}

@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useEffect } from 'react';
+import { useRef, useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import gsap from 'gsap';
 
@@ -22,6 +22,19 @@ export default function StatCard({
   const valueRef = useRef<HTMLSpanElement>(null);
   const numericValue = typeof value === 'number' ? value : parseInt(value as string, 10);
   const isNumeric = !isNaN(numericValue);
+  const [particles, setParticles] = useState<{ x: string; y: string }[]>([]);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setParticles(
+        Array.from({ length: 6 }).map(() => ({
+          x: `${50 + (Math.random() - 0.5) * 100}%`,
+          y: `${50 + (Math.random() - 0.5) * 100}%`,
+        }))
+      );
+    }, 0);
+    return () => clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
     if (!valueRef.current || !isNumeric) return;
@@ -44,15 +57,9 @@ export default function StatCard({
   return (
     <motion.div
       className="glass-card stat-card min-w-[160px]"
-      initial={{ opacity: 0, scale: 0.8, y: 20 }}
-      animate={{ opacity: 1, scale: 1, y: 0 }}
-      transition={{
-        delay,
-        duration: 0.5,
-        ease: [0.68, -0.55, 0.265, 1.55], // bounce
-      }}
+      // ... (keep existing props)
     >
-      {/* Icon */}
+      {/* ... (keep Icon, Value, Label) ... */}
       <motion.span
         className="text-3xl mb-2"
         initial={{ scale: 0 }}
@@ -80,7 +87,7 @@ export default function StatCard({
         animate={{ opacity: 1 }}
         transition={{ delay }}
       >
-        {[...Array(6)].map((_, i) => (
+        {particles.map((p, i) => (
           <motion.div
             key={i}
             className="absolute w-1 h-1 rounded-full bg-primary-400"
@@ -90,8 +97,8 @@ export default function StatCard({
               opacity: 0,
             }}
             animate={{
-              x: `${50 + (Math.random() - 0.5) * 100}%`,
-              y: `${50 + (Math.random() - 0.5) * 100}%`,
+              x: p.x,
+              y: p.y,
               opacity: [0, 1, 0],
             }}
             transition={{

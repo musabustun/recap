@@ -8,7 +8,8 @@ export default function OrientationLock({ children }: { children: React.ReactNod
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    setMounted(true);
+    const timer = setTimeout(() => setMounted(true), 0);
+    return () => clearTimeout(timer);
 
     const checkOrientation = () => {
       // Only check on tablet/mobile devices

@@ -26,7 +26,7 @@ export default function TimeMachine({
 }: TimeMachineProps) {
 
   const [phase, setPhase] = useState<'intro' | 'warp' | 'arrival'>('intro');
-  const [displayYear, setDisplayYear] = useState(2025);
+  const [displayYear] = useState(2025);
   const [displayMonth, setDisplayMonth] = useState(12); // December
   const [stars, setStars] = useState<Star[]>([]);
   const animationRef = useRef<number | null>(null);
@@ -89,7 +89,7 @@ export default function TimeMachine({
   useEffect(() => {
     if (phase !== 'warp') return;
 
-    let startTime = Date.now();
+    const startTime = Date.now();
     
     const animate = () => {
       const elapsed = Date.now() - startTime;

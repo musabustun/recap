@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
+import Link from 'next/link';
 
 export default function AdminLoginPage() {
   const [password, setPassword] = useState('');
@@ -115,12 +116,14 @@ export default function AdminLoginPage() {
 
         {/* Back link */}
         <div className="mt-6 text-center">
-          <a
+        <div className="mt-6 text-center">
+          <Link
             href="/"
             className="text-text-muted hover:text-text-secondary transition-colors text-sm"
           >
             ← Ana Sayfaya Dön
-          </a>
+          </Link>
+        </div>
         </div>
       </motion.div>
     </div>

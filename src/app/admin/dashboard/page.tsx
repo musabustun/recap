@@ -429,7 +429,7 @@ export default function AdminDashboard() {
                       <div className="text-center py-4">
                         <span className="text-4xl">📁</span>
                         <p className="text-text-secondary mt-2">Dosyayı buraya bırak veya tıkla</p>
-                        <p className="text-text-muted text-sm">100MB'a kadar Resim veya Video</p>
+                        <p className="text-text-muted text-sm">100MB&apos;a kadar Resim veya Video</p>
                       </div>
                     )}
                   </div>

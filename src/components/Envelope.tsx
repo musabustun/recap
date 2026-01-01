@@ -16,6 +16,21 @@ export default function Envelope({ onComplete, senderName = 'Musab' }: EnvelopeP
   const envelopeRef = useRef<HTMLDivElement>(null);
   const letterRef = useRef<HTMLDivElement>(null);
   const sealRef = useRef<HTMLDivElement>(null);
+  const [particles, setParticles] = useState<{ left: string; top: string; duration: number; delay: number }[]>([]);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setParticles(
+        Array.from({ length: 20 }).map(() => ({
+          left: `${Math.random() * 100}%`,
+          top: `${Math.random() * 100}%`,
+          duration: 2 + Math.random() * 2,
+          delay: Math.random() * 2,
+        }))
+      );
+    }, 0);
+    return () => clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
     // Initial entrance animation
@@ -99,26 +114,27 @@ export default function Envelope({ onComplete, senderName = 'Musab' }: EnvelopeP
     });
   };
 
+
   return (
     <div className="fixed inset-0 flex items-center justify-center animated-bg">
       {/* Background particles */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        {[...Array(20)].map((_, i) => (
+        {particles.map((p, i) => (
           <motion.div
             key={i}
             className="absolute w-1 h-1 rounded-full bg-white/30"
             style={{
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
+              left: p.left,
+              top: p.top,
             }}
             animate={{
               opacity: [0.2, 0.8, 0.2],
               scale: [1, 1.5, 1],
             }}
             transition={{
-              duration: 2 + Math.random() * 2,
+              duration: p.duration,
               repeat: Infinity,
-              delay: Math.random() * 2,
+              delay: p.delay,
             }}
           />
         ))}
